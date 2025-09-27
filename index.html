@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Diagnosa Preeklampsia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>PreeklampsiaCheck</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link active">Diagnosa</a>
+                <a href="edukasi.html" class="nav-link">Edukasi</a>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="app-container">
+        <div class="main-container">
+            <h1 class="page-title">Sistem Diagnosa Preeklampsia</h1>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-clipboard-list"></i>
+                        Form Diagnosa
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form id="diagnosaForm">
+                        <div class="form-section">
+                            <h3 class="form-section-title">Parameter Utama</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Tekanan Darah (mmHg)</label>
+                                    <div class="blood-pressure-container">
+                                        <input type="number" id="sistolik" name="sistolik" class="form-control bp-input" placeholder="120" required>
+                                        <span class="bp-separator">/</span>
+                                        <input type="number" id="diastolik" name="diastolik" class="form-control bp-input" placeholder="80" required>
+                                    </div>
+                                    <div class="map-display">
+                                        <label for="mapDisplay" class="form-label-small">MAP (Mean Arterial Pressure)</label>
+                                        <input type="number" id="mapDisplay" name="mapDisplay" class="form-control map-readonly" readonly placeholder="Dihitung otomatis">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="pembengkakan" class="form-label">Pembengkakan (Edema)</label>
+                                    <select id="pembengkakan" name="pembengkakan" class="form-control" required>
+                                        <option value="tidak">Tidak</option>
+                                        <option value="ya">Ya</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">Data Pasien</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="usia" class="form-label">USIA (tahun)</label>
+                                    <input type="number" id="usia" name="usia" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tinggiBadan" class="form-label">Tinggi Badan (cm)</label>
+                                    <input type="number" id="tinggiBadan" name="tinggiBadan" step="0.1" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="beratSebelumHamil" class="form-label">Berat Badan Sebelum Hamil (kg)</label>
+                                    <input type="number" id="beratSebelumHamil" name="beratSebelumHamil" step="0.1" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="beratSesudahHamil" class="form-label">Berat Badan Sesudah Hamil (kg)</label>
+                                    <input type="number" id="beratSesudahHamil" name="beratSesudahHamil" step="0.1" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">IMT (Body Mass Index)</label>
+                                    <input type="number" id="imt" name="imt" step="0.01" class="form-control" readonly placeholder="Akan dihitung otomatis">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="hariPertamaMenstruasi" class="form-label">Hari Pertama Haid Terakhir (HPHT)</label>
+                                    <input type="date" id="hariPertamaMenstruasi" name="hariPertamaMenstruasi" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="rPnykit" class="form-label">Riwayat Penyakit</label>
+                                <select id="rPnykit" name="rPnykit" class="form-control">
+                                    <option value="0">Tidak Ada</option>
+                                    <option value="1">Ada Riwayat</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">Parameter Hematologi</h3>
+                            <div class="form-row row-3">
+                                <div class="form-group">
+                                    <label for="hb" class="form-label">HB (g/dL)</label>
+                                    <input type="number" id="hb" name="hb" step="0.01" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="trombosit" class="form-label">TROMBOSIT (10³/µL)</label>
+                                    <input type="number" id="trombosit" name="trombosit" step="0.01" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="eritrosit" class="form-label">ERITROSIT (10⁶/µL)</label>
+                                    <input type="number" id="eritrosit" name="eritrosit" step="0.01" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-row row-3">
+                                <div class="form-group">
+                                    <label for="hematokrit" class="form-label">HEMATOKRIT (%)</label>
+                                    <input type="number" id="hematokrit" name="hematokrit" step="0.01" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mchc" class="form-label">MCHC (g/dL)</label>
+                                    <input type="number" id="mchc" name="mchc" step="0.01" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pdw" class="form-label">PDW (%)</label>
+                                    <input type="number" id="pdw" name="pdw" step="0.01" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-row row-3">
+                                <div class="form-group">
+                                    <label for="mpv" class="form-label">MPV (fL)</label>
+                                    <input type="number" id="mpv" name="mpv" step="0.01" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="plcr" class="form-label">P-LCR (%)</label>
+                                    <input type="number" id="plcr" name="plcr" step="0.01" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="limfosit" class="form-label">LIMFOSIT (%)</label>
+                                    <input type="number" id="limfosit" name="limfosit" step="0.01" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="neutrofilAbs" class="form-label">NEUTROFIL ABSOLUT (10³/µL)</label>
+                                    <input type="number" id="neutrofilAbs" name="neutrofilAbs" step="0.01" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="limfositCount" class="form-label">LIMFOSIT COUNT (10³/µL)</label>
+                                    <input type="number" id="limfositCount" name="limfositCount" step="0.01" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3 class="form-section-title">Parameter Bayi</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bb" class="form-label">BB (gram)</label>
+                                    <input type="number" id="bb" name="bb" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="pb" class="form-label">PB (cm)</label>
+                                    <input type="number" id="pb" name="pb" step="0.01" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="as" class="form-label">AS</label>
+                                <input type="number" id="as" name="as" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-lg btn-block">
+                                <i class="fas fa-stethoscope"></i>
+                                Proses Diagnosa
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="results-section" id="hasilDiagnosa">
+                <div class="results-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    Hasil Diagnosa
+                </div>
+                <div class="results-body">
+                    <!-- Hasil diagnosa akan ditampilkan disini via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
