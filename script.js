@@ -40,12 +40,85 @@ function calculateBMI() {
     }
 }
 
+// Fungsi untuk menghitung usia kandungan berdasarkan HPHT
+function calculateUsiaKandungan() {
+    const hphtInput = document.getElementById('hariPertamaMenstruasi');
+    const usiaKandunganInput = document.getElementById('usiaKandungan');
+    
+    if (!hphtInput.value) {
+        usiaKandunganInput.value = '';
+        return null;
+    }
+    
+    const hpht = new Date(hphtInput.value);
+    const today = new Date();
+    
+    // Hitung selisih dalam milidetik
+    const diffTime = today - hpht;
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    
+    if (diffDays < 0) {
+        usiaKandunganInput.value = 'Tanggal tidak valid';
+        return null;
+    }
+    
+    // Konversi ke minggu dan hari
+    const weeks = Math.floor(diffDays / 7);
+    const days = diffDays % 7;
+    
+    // Format output
+    let usiaText = '';
+    if (weeks > 0) {
+        usiaText += `${weeks} minggu`;
+        if (days > 0) {
+            usiaText += ` ${days} hari`;
+        }
+    } else {
+        usiaText = `${days} hari`;
+    }
+    
+    // Tambahkan trimester info
+    if (weeks <= 12) {
+        usiaText += ' (Trimester 1)';
+    } else if (weeks <= 27) {
+        usiaText += ' (Trimester 2)';
+    } else if (weeks <= 40) {
+        usiaText += ' (Trimester 3)';
+    } else {
+        usiaText += ' (Lewat HPL)';
+    }
+    
+    usiaKandunganInput.value = usiaText;
+    return { weeks, days };
+}
+
+// Fungsi untuk menampilkan riwayat penyakit
+function getRiwayatPenyakitDisplay(formData) {
+    if (formData.rPnykit === '0') {
+        return 'Tidak Ada';
+    } else if (formData.rPnykit === '1') {
+        const penyakitList = [];
+        if (formData.diabetesMelitus) penyakitList.push('Diabetes Melitus');
+        if (formData.hipertensi) penyakitList.push('Hipertensi');
+        if (formData.sle) penyakitList.push('SLE');
+        
+        if (penyakitList.length > 0) {
+            return 'Ada Riwayat: ' + penyakitList.join(', ');
+        } else {
+            return 'Ada Riwayat (tidak spesifik)';
+        }
+    } else {
+        return formData.rPnykit || 'N/A';
+    }
+}
+
 // Event listeners untuk menghitung BMI dan MAP otomatis
 document.addEventListener('DOMContentLoaded', function() {
     const tinggiBadanInput = document.getElementById('tinggiBadan');
     const beratSesudahHamilInput = document.getElementById('beratSesudahHamil');
     const sistolikInput = document.getElementById('sistolik');
     const diastolikInput = document.getElementById('diastolik');
+    const hphtInput = document.getElementById('hariPertamaMenstruasi');
     
     // Event listeners untuk BMI
     if (tinggiBadanInput) {
@@ -61,6 +134,29 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     if (diastolikInput) {
         diastolikInput.addEventListener('input', updateMAPDisplay);
+    }
+    
+    // Event listener untuk usia kandungan
+    if (hphtInput) {
+        hphtInput.addEventListener('change', calculateUsiaKandungan);
+        hphtInput.addEventListener('input', calculateUsiaKandungan);
+    }
+    
+    // Event listener untuk riwayat penyakit
+    const rPnykitSelect = document.getElementById('rPnykit');
+    const detailRiwayatPenyakit = document.getElementById('detailRiwayatPenyakit');
+    
+    if (rPnykitSelect && detailRiwayatPenyakit) {
+        rPnykitSelect.addEventListener('change', function() {
+            if (this.value === '1') {
+                detailRiwayatPenyakit.style.display = 'block';
+            } else {
+                detailRiwayatPenyakit.style.display = 'none';
+                // Reset checkbox ketika disembunyikan
+                const checkboxes = detailRiwayatPenyakit.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(checkbox => checkbox.checked = false);
+            }
+        });
     }
 });
 
@@ -81,19 +177,29 @@ document.getElementById('diagnosaForm').addEventListener('submit', function(e) {
     const calculatedBMI = calculateBMI();
     
     const formData = {
+        // Data identitas
+        namaPasien: document.getElementById('namaPasien').value,
+        
         // Parameter dasar
         sistolik: sistolik,
         diastolik: diastolik,
         pembengkakan: document.getElementById('pembengkakan').value,
         
         // Parameter tambahan
-        usia: document.getElementById('usia').value,
+        usia: document.getElementById('umurPasien').value,
         tinggiBadan: document.getElementById('tinggiBadan').value,
         beratSebelumHamil: document.getElementById('beratSebelumHamil').value,
         beratSesudahHamil: document.getElementById('beratSesudahHamil').value,
         imt: calculatedBMI || document.getElementById('imt').value,
         rPnykit: document.getElementById('rPnykit').value,
         hariPertamaMenstruasi: document.getElementById('hariPertamaMenstruasi').value,
+        usiaKandungan: document.getElementById('usiaKandungan').value,
+        jarakKehamilan: document.getElementById('jarakKehamilan').value,
+        riwayatPreeklampsia: document.getElementById('riwayatPreeklampsia').value,
+        // Detail riwayat penyakit
+        diabetesMelitus: document.getElementById('diabetesMelitus').checked,
+        hipertensi: document.getElementById('hipertensi').checked,
+        sle: document.getElementById('sle').checked,
         map: calculateMAP(sistolik, diastolik),
         hb: document.getElementById('hb').value,
         trombosit: document.getElementById('trombosit').value,
@@ -105,10 +211,7 @@ document.getElementById('diagnosaForm').addEventListener('submit', function(e) {
         plcr: document.getElementById('plcr').value,
         limfosit: document.getElementById('limfosit').value,
         neutrofilAbs: document.getElementById('neutrofilAbs').value,
-        limfositCount: document.getElementById('limfositCount').value,
-        bb: document.getElementById('bb').value,
-        pb: document.getElementById('pb').value,
-        as: document.getElementById('as').value
+        limfositCount: document.getElementById('limfositCount').value
     };
     
     // Prepare data for the new predict endpoint
@@ -226,13 +329,17 @@ function displayResults(backendData, formData, resultsBody) {
                 { name: 'MAP', value: formData.map || 'N/A' }
             ],
             'Data Pasien': [
+                { name: 'Nama Lengkap', value: formData.namaPasien || 'N/A' },
                 { name: 'Usia (tahun)', value: formData.usia || 'N/A' },
                 { name: 'Tinggi Badan (cm)', value: formData.tinggiBadan || 'N/A' },
                 { name: 'Berat Badan Sebelum Hamil (kg)', value: formData.beratSebelumHamil || 'N/A' },
                 { name: 'Berat Badan Sesudah Hamil (kg)', value: formData.beratSesudahHamil || 'N/A' },
                 { name: 'IMT (dihitung otomatis)', value: formData.imt ? parseFloat(formData.imt).toFixed(2) : 'N/A' },
                 { name: 'HPHT (Hari Pertama Haid Terakhir)', value: formData.hariPertamaMenstruasi ? new Date(formData.hariPertamaMenstruasi).toLocaleDateString('id-ID') : 'N/A' },
-                { name: 'Riwayat Penyakit', value: formData.rPnykit === '1' ? 'Ada Riwayat' : formData.rPnykit === '0' ? 'Tidak Ada' : (formData.rPnykit || 'N/A') }
+                { name: 'Usia Kandungan', value: formData.usiaKandungan || 'N/A' },
+                { name: 'Jarak Kehamilan (tahun)', value: formData.jarakKehamilan || 'N/A' },
+                { name: 'Riwayat Preeklampsia', value: formData.riwayatPreeklampsia === 'ya' ? 'Ya' : 'Tidak' },
+                { name: 'Riwayat Penyakit', value: getRiwayatPenyakitDisplay(formData) }
             ],
             'Parameter Hematologi': [
                 { name: 'HB (g/dL)', value: formData.hb || 'N/A' },
@@ -246,17 +353,19 @@ function displayResults(backendData, formData, resultsBody) {
                 { name: 'Limfosit (%)', value: formData.limfosit || 'N/A' },
                 { name: 'Neutrofil Absolut (10³/µL)', value: formData.neutrofilAbs || 'N/A' },
                 { name: 'Limfosit Count (10³/µL)', value: formData.limfositCount || 'N/A' }
-            ],
-            'Parameter Bayi': [
-                { name: 'BB (gram)', value: formData.bb || 'N/A' },
-                { name: 'PB (cm)', value: formData.pb || 'N/A' },
-                { name: 'AS', value: formData.as || 'N/A' }
             ]
         };
         
     // Menampilkan hasil diagnosa dan parameter yang dimasukkan
     let outputHtml = `
         <div class="results-summary">
+            ${formData.namaPasien ? `<div style="margin-bottom:16px; padding:12px; background-color:var(--background-light); border-radius:8px; border-left:4px solid var(--primary-color);">
+                <h4 style="margin:0; color:var(--text-primary); font-size:1.1rem;">
+                    <i class="fas fa-user" style="margin-right:8px; color:var(--primary-color);"></i>
+                    ${formData.namaPasien}
+                </h4>
+                <p style="margin:4px 0 0 0; font-size:0.85rem; color:var(--text-secondary);">Hasil Diagnosa Preeklampsia</p>
+            </div>` : ''}
             <div style="display:flex; align-items:center; margin-bottom:16px;">
                 <div style="background-color:${risk_class === 'danger' ? 'rgba(229,57,53,0.1)' : risk_class === 'warning' ? 'rgba(255,183,77,0.1)' : 'rgba(67,160,71,0.1)'}; 
                      border-radius:50%; width:60px; height:60px; display:flex; align-items:center; justify-content:center; margin-right:16px;">

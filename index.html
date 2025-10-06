@@ -35,6 +35,20 @@
                 <div class="card-body">
                     <form id="diagnosaForm">
                         <div class="form-section">
+                            <h3 class="form-section-title">Data Identitas</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="namaPasien" class="form-label">Nama Lengkap</label>
+                                    <input type="text" id="namaPasien" name="namaPasien" class="form-control" placeholder="Masukkan nama lengkap" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="umurPasien" class="form-label">Umur (tahun)</label>
+                                    <input type="number" id="umurPasien" name="umurPasien" class="form-control" placeholder="Masukkan umur" min="1" max="100" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
                             <h3 class="form-section-title">Parameter Utama</h3>
                             <div class="form-row">
                                 <div class="form-group">
@@ -94,6 +108,23 @@
                                     <label for="hariPertamaMenstruasi" class="form-label">Hari Pertama Haid Terakhir (HPHT)</label>
                                     <input type="date" id="hariPertamaMenstruasi" name="hariPertamaMenstruasi" class="form-control">
                                 </div>
+                                <div class="form-group">
+                                    <label for="usiaKandungan" class="form-label">Usia Kandungan</label>
+                                    <input type="text" id="usiaKandungan" name="usiaKandungan" class="form-control" readonly placeholder="Akan dihitung otomatis">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="jarakKehamilan" class="form-label">Jarak Kehamilan (tahun)</label>
+                                    <input type="number" id="jarakKehamilan" name="jarakKehamilan" class="form-control" step="0.1" placeholder="Jarak dari kehamilan sebelumnya" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="riwayatPreeklampsia" class="form-label">Riwayat Preeklampsia</label>
+                                    <select id="riwayatPreeklampsia" name="riwayatPreeklampsia" class="form-control">
+                                        <option value="tidak">Tidak</option>
+                                        <option value="ya">Ya</option>
+                                    </select>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label for="rPnykit" class="form-label">Riwayat Penyakit</label>
@@ -101,6 +132,25 @@
                                     <option value="0">Tidak Ada</option>
                                     <option value="1">Ada Riwayat</option>
                                 </select>
+                            </div>
+                            
+                            <!-- Detail Riwayat Penyakit - akan muncul ketika memilih "Ada Riwayat" -->
+                            <div id="detailRiwayatPenyakit" class="form-group" style="display: none;">
+                                <label class="form-label">Jenis Riwayat Penyakit:</label>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="diabetesMelitus" name="diabetesMelitus" class="form-checkbox">
+                                        <label for="diabetesMelitus" class="checkbox-label">Diabetes Melitus</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="hipertensi" name="hipertensi" class="form-checkbox">
+                                        <label for="hipertensi" class="checkbox-label">Hipertensi</label>
+                                    </div>
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="sle" name="sle" class="form-checkbox">
+                                        <label for="sle" class="checkbox-label">Systemic Lupus Erythematosus (SLE)</label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -157,24 +207,6 @@
                                     <label for="limfositCount" class="form-label">LIMFOSIT COUNT (10³/µL)</label>
                                     <input type="number" id="limfositCount" name="limfositCount" step="0.01" class="form-control">
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="form-section">
-                            <h3 class="form-section-title">Parameter Bayi</h3>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="bb" class="form-label">BB (gram)</label>
-                                    <input type="number" id="bb" name="bb" class="form-control">
-                                </div>
-                                <div class="form-group">
-                                    <label for="pb" class="form-label">PB (cm)</label>
-                                    <input type="number" id="pb" name="pb" step="0.01" class="form-control">
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="as" class="form-label">AS</label>
-                                <input type="number" id="as" name="as" class="form-control">
                             </div>
                         </div>
 
